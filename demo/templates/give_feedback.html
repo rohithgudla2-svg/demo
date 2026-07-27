@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Give Feedback</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#4f46e5,#06b6d4);
+padding:25px;
+}
+
+.container{
+width:100%;
+max-width:650px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(18px);
+border-radius:20px;
+padding:40px;
+box-shadow:0 15px 35px rgba(0,0,0,.3);
+color:white;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:500;
+}
+
+select,input,textarea{
+width:100%;
+padding:14px;
+margin-bottom:20px;
+border:none;
+outline:none;
+border-radius:10px;
+font-size:15px;
+}
+
+textarea{
+resize:none;
+}
+
+button{
+width:100%;
+padding:15px;
+background:white;
+color:#4f46e5;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+.back{
+display:block;
+margin-top:20px;
+text-align:center;
+color:white;
+text-decoration:none;
+}
+
+.back:hover{
+text-decoration:underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📝 Give Feedback</h2>
+
+<form action="/submit-feedback" method="POST">
+
+<label>Select Student</label>
+
+<select name="receiver_id">
+
+{% for student in students %}
+
+<option value="{{ student['student_id'] }}">
+{{ student['student_id'] }} - {{ student['name'] }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Rating</label>
+
+<input
+type="number"
+name="rating"
+min="1"
+max="5"
+required>
+
+<label>Comment</label>
+
+<textarea
+name="comment"
+rows="5"
+placeholder="Write your feedback..."
+required></textarea>
+
+<button>
+Submit Feedback
+</button>
+
+</form>
+
+<a href="/dashboard" class="back">
+← Back
+</a>
+
+</div>
+
+</body>
+</html>

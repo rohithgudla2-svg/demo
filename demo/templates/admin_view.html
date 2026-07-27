@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Feedback Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+
+}
+
+body{
+
+background:linear-gradient(135deg,#4f46e5,#06b6d4);
+padding:40px;
+
+}
+
+.container{
+
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,.15);
+padding:35px;
+backdrop-filter:blur(18px);
+border-radius:20px;
+
+}
+
+h2{
+
+color:white;
+margin-bottom:25px;
+
+}
+
+table{
+
+width:100%;
+background:white;
+border-collapse:collapse;
+border-radius:10px;
+overflow:hidden;
+
+}
+
+th{
+
+background:#4338ca;
+color:white;
+padding:15px;
+
+}
+
+td{
+
+padding:14px;
+text-align:center;
+border-bottom:1px solid #ddd;
+
+}
+
+tr:nth-child(even){
+
+background:#f8fafc;
+
+}
+
+.back{
+
+display:inline-block;
+margin-top:20px;
+padding:12px 24px;
+background:white;
+color:#4338ca;
+text-decoration:none;
+border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Feedback for {{ student_id }}</h2>
+
+<table>
+
+<tr>
+
+<th>Giver ID</th>
+
+<th>Rating</th>
+
+<th>Comment</th>
+
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<td>{{ row.giver_id }}</td>
+
+<td>⭐ {{ row.rating }}/5</td>
+
+<td>{{ row.comment }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/admin" class="back">
+
+← Back
+
+</a>
+
+</div>
+
+</body>
+
+</html>
